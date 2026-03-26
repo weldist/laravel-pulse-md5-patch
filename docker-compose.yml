@@ -1,0 +1,103 @@
+services:
+  mysql:
+    image: mysql:8.4
+    command: ["--mysql-native-password=ON"]
+    environment:
+      MYSQL_DATABASE: testing
+      MYSQL_USER: testing
+      MYSQL_PASSWORD: testing
+      MYSQL_ROOT_PASSWORD: root
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-proot"]
+      interval: 3s
+      timeout: 5s
+      retries: 30
+    profiles: ["php81", "php82", "php83", "php84", "php85"]
+
+  php81:
+    build:
+      context: .
+      args:
+        PHP_VERSION: "8.1"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment: &db-env
+      DB_CONNECTION: mysql
+      DB_HOST: mysql
+      DB_PORT: "3306"
+      DB_DATABASE: testing
+      DB_USERNAME: testing
+      DB_PASSWORD: testing
+    volumes:
+      - .:/app
+      - vendor81:/app/vendor
+    entrypoint: ["sh", "-c", "composer install --no-interaction && vendor/bin/phpunit"]
+    profiles: ["php81"]
+
+  php82:
+    build:
+      context: .
+      args:
+        PHP_VERSION: "8.2"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment: *db-env
+    volumes:
+      - .:/app
+      - vendor82:/app/vendor
+    entrypoint: ["sh", "-c", "composer install --no-interaction && vendor/bin/phpunit"]
+    profiles: ["php82"]
+
+  php83:
+    build:
+      context: .
+      args:
+        PHP_VERSION: "8.3"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment: *db-env
+    volumes:
+      - .:/app
+      - vendor83:/app/vendor
+    entrypoint: ["sh", "-c", "composer install --no-interaction && vendor/bin/phpunit"]
+    profiles: ["php83"]
+
+  php84:
+    build:
+      context: .
+      args:
+        PHP_VERSION: "8.4"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment: *db-env
+    volumes:
+      - .:/app
+      - vendor84:/app/vendor
+    entrypoint: ["sh", "-c", "composer install --no-interaction && vendor/bin/phpunit"]
+    profiles: ["php84"]
+
+  php85:
+    build:
+      context: .
+      args:
+        PHP_VERSION: "8.5"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment: *db-env
+    volumes:
+      - .:/app
+      - vendor85:/app/vendor
+    entrypoint: ["sh", "-c", "composer install --no-interaction && vendor/bin/phpunit"]
+    profiles: ["php85"]
+
+volumes:
+  vendor81:
+  vendor82:
+  vendor83:
+  vendor84:
+  vendor85:

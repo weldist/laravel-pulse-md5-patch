@@ -9,9 +9,10 @@ return new class extends PulseMigration
     /**
      * Run the migrations.
      *
-     * Replaces Pulse's default migration for OCI MySQL compatibility.
-     * OCI MySQL does not support md5() in generated columns, so key_hash
-     * is a plain char(32) column and is populated by PHP via md5().
+     * Replaces Pulse's default migration for MySQL servers without a usable
+     * MD5() function (MySQL 9.6+ without the Legacy Hashing component, and
+     * managed services that forbid md5() in generated columns). key_hash is a
+     * plain char(32) column and is populated by PHP via md5().
      */
     public function up(): void
     {

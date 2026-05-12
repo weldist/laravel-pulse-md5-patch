@@ -1,7 +1,7 @@
 {
-    "name": "weldist/laravel-pulse-oracle-driver",
-    "description": "Laravel Pulse compatibility layer for Oracle Cloud Infrastructure (OCI) MySQL — replaces the md5() generated key_hash column with a plain char(32) populated in PHP.",
-    "keywords": ["laravel", "pulse", "oracle", "oci", "mysql"],
+    "name": "weldist/laravel-pulse-md5-patch",
+    "description": "Laravel Pulse patch for MySQL servers without a usable MD5() function — uses a plain key_hash column hashed in PHP.",
+    "keywords": ["laravel", "pulse", "mysql", "md5", "key-hash", "patch"],
     "license": "MIT",
     "authors": [
         {
@@ -20,18 +20,18 @@
     },
     "autoload": {
         "psr-4": {
-            "Weldist\\Laravel\\Pulse\\OracleDriver\\": "src/"
+            "Weldist\\Laravel\\Pulse\\Md5Patch\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "Weldist\\Laravel\\Pulse\\OracleDriver\\Tests\\": "tests/"
+            "Weldist\\Laravel\\Pulse\\Md5Patch\\Tests\\": "tests/"
         }
     },
     "extra": {
         "laravel": {
             "providers": [
-                "Weldist\\Laravel\\Pulse\\OracleDriver\\OracleDriverServiceProvider"
+                "Weldist\\Laravel\\Pulse\\Md5Patch\\Md5PatchServiceProvider"
             ]
         }
     },

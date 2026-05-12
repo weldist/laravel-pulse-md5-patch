@@ -2,21 +2,22 @@
 
 declare(strict_types=1);
 
-namespace Weldist\Laravel\Pulse\OracleDriver\Tests;
+namespace Weldist\Laravel\Pulse\Md5Patch\Tests;
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Laravel\Pulse\PulseServiceProvider;
 use Orchestra\Testbench\TestCase as BaseTestCase;
-use Weldist\Laravel\Pulse\OracleDriver\OracleDriverServiceProvider;
+use Weldist\Laravel\Pulse\Md5Patch\Md5PatchServiceProvider;
 
 abstract class TestCase extends BaseTestCase
 {
     use RefreshDatabase;
 
     /**
-     * The whole point of this package is OCI MySQL behaviour, so the suite runs
-     * against a real MySQL server (see docker-compose.yml). Connection details
-     * come from env, defaulting to a local MySQL on 127.0.0.1.
+     * The schema and storage behaviour this package changes only matter on
+     * MySQL, so the suite runs against a real MySQL server (see
+     * docker-compose.yml). Connection details come from env, defaulting to a
+     * local MySQL on 127.0.0.1.
      *
      * @param  \Illuminate\Foundation\Application  $app
      */
@@ -45,7 +46,7 @@ abstract class TestCase extends BaseTestCase
     {
         return [
             PulseServiceProvider::class,
-            OracleDriverServiceProvider::class,
+            Md5PatchServiceProvider::class,
         ];
     }
 

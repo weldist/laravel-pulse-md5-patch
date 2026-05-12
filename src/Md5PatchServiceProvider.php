@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Weldist\Laravel\Pulse\OracleDriver;
+namespace Weldist\Laravel\Pulse\Md5Patch;
 
 use Illuminate\Support\ServiceProvider;
 use Laravel\Pulse\Contracts\Storage;
-use Weldist\Laravel\Pulse\OracleDriver\Storage\PulseDatabaseStorage;
+use Weldist\Laravel\Pulse\Md5Patch\Storage\PulseDatabaseStorage;
 
-class OracleDriverServiceProvider extends ServiceProvider
+class Md5PatchServiceProvider extends ServiceProvider
 {
     public function boot(): void
     {
@@ -18,6 +18,6 @@ class OracleDriverServiceProvider extends ServiceProvider
 
         $this->publishes([
             __DIR__.'/../database/migrations' => database_path('migrations'),
-        ], 'pulse-oracle-driver-migrations');
+        ], 'pulse-md5-patch-migrations');
     }
 }

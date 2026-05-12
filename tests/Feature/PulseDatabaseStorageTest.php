@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Weldist\Laravel\Pulse\OracleDriver\Tests\Feature;
+namespace Weldist\Laravel\Pulse\Md5Patch\Tests\Feature;
 
 use ReflectionMethod;
-use Weldist\Laravel\Pulse\OracleDriver\Storage\PulseDatabaseStorage;
-use Weldist\Laravel\Pulse\OracleDriver\Tests\TestCase;
+use Weldist\Laravel\Pulse\Md5Patch\Storage\PulseDatabaseStorage;
+use Weldist\Laravel\Pulse\Md5Patch\Tests\TestCase;
 
 class PulseDatabaseStorageTest extends TestCase
 {

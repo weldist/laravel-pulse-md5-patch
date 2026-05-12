@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Weldist\Laravel\Pulse\OracleDriver\Tests\Feature;
+namespace Weldist\Laravel\Pulse\Md5Patch\Tests\Feature;
 
 use Illuminate\Support\Facades\DB;
 use Laravel\Pulse\Contracts\Storage;
 use Laravel\Pulse\Entry;
 use Laravel\Pulse\Value;
-use Weldist\Laravel\Pulse\OracleDriver\Tests\TestCase;
+use Weldist\Laravel\Pulse\Md5Patch\Tests\TestCase;
 
 class PulseStorageMysqlTest extends TestCase
 {
@@ -27,7 +27,7 @@ class PulseStorageMysqlTest extends TestCase
             $this->assertStringNotContainsString(
                 'GENERATED',
                 (string) $column->extra,
-                "{$table}.key_hash must not be a generated column (OCI MySQL forbids md5() there)"
+                "{$table}.key_hash must not be a generated column (it must not depend on a server-side md5())"
             );
         }
     }
